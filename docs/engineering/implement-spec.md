@@ -1,6 +1,6 @@
 ## What it does
 
-`implement-spec` takes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and implements the whole task graph on one **integration branch**. It uses the current [agent](https://www.aihero.dev/ai-coding-dictionary/agent) by default, reviews the completed branch with [code-review](https://aihero.dev/skills-code-review), and resolves work through the configured tracker.
+`implement-spec` builds a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its tickets on one integration branch. It reviews the combined change and reports evidence or a gap for each acceptance criterion.
 
 The **frontier** contains unfinished tickets whose blockers are already integrated. The agent recomputes it after each ticket, so dependency order drives the build. Parallel [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent) are an optional mode you request explicitly; invoking the skill does not request them.
 
@@ -24,8 +24,8 @@ The current agent builds each ready ticket with [tdd](https://aihero.dev/skills-
 
 | Tracker or request | Delivery |
 | --- | --- |
-| You request a PR, or the tracker closes work through PRs | Open a draft after a meaningful commit, then update its evidence and mark it ready after required checks pass |
-| Local tracker with no PR requirement | Finish on the integration branch and resolve tickets as the tracker specifies |
+| Authorized PR delivery | Open a draft after a meaningful commit. Mark it ready only with permission and passing required checks on its current head. |
+| Local tracker or publication pending | Finish the verified work locally. Update tickets within the authorized scope. |
 | Explicitly requested parallel work | Independent tickets get owned files and separate worktrees; the current agent integrates and reviews the result |
 
 In parallel mode, workers start from the integration branch, build with `tdd`, and integrate its latest tip before reporting completion. Shared files or uncertain ownership keep a ticket sequential. [Context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer) carry the spec, tickets and source notes without copying the same exploration into every task.
@@ -34,7 +34,7 @@ In parallel mode, workers start from the integration branch, build with `tdd`, a
 
 **Does it need GitHub or a PR?**
 
-No. The output is the integration branch. A PR is needed only when requested or required by the tracker, so a local markdown tracker can finish offline.
+No. You can work offline from supplied requirements. A tracker can require a PR for closure while you keep the verified changes local until publication is authorized.
 
 **Will it start subagents automatically?**
 
@@ -54,7 +54,7 @@ After all tickets are implemented. Reviewing the entire spec earlier would mista
 - Each behavioural ticket is built with a meaningful red-green check.
 - Already settled decisions and useful source notes carry across tickets.
 - The final review checks the completed branch against the whole spec.
-- The run ends on one integration branch, with a PR only when requested or required.
+- The report distinguishes verified changes from any remaining publication or tracker actions.
 
 ## Where it fits
 

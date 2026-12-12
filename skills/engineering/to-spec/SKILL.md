@@ -1,22 +1,14 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn settled decisions from a conversation into a spec for review or publication."
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+Synthesize the conversation and relevant code into the template below. Reuse project vocabulary, ADRs and agreed test seams. Fill gaps from the repository. Only ask about unresolved design decisions that materially affect the spec. Keep drafting independent sections.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Describe how to observe each required behaviour through an existing public interface where possible. Distinguish proposed seams from decisions already made. Check coverage against the agreed scope.
 
-## Process
-
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
-
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
-
-Reuse seams already agreed in the conversation or supplied spec. Ask only when selecting or changing a seam requires an unresolved design decision. Continue drafting the settled parts while that answer is pending; publish once the required decisions are resolved.
-
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+A draft needs no tracker setup. Publish only when authorized and required decisions are settled. Use the specified tracker and its label rules. Apply `ready-for-agent` only when authorized, since it may trigger automation. Verify the resulting issue or local file. If publication is blocked, return the draft and identify the missing condition.
 
 <spec-template>
 

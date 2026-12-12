@@ -1,8 +1,8 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams, typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch.
+`implement` builds one agreed change from a ticket, spec or conversation. It tests behaviour at public interfaces and reviews the actual diff, including new files.
 
-It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which will happily redesign the work while it builds it.
+It reuses settled decisions. Ambiguous ticket references and design choices that change the result are worth clarifying.
 
 ## When to reach for it
 
@@ -24,7 +24,7 @@ A plan already agreed in the conversation is valid input. The agent reuses it wi
 
 ## Prerequisites
 
-`implement` commits to the branch you are on. It does not create one, and it does not ask. Check you are on the branch you want the work on before you start.
+Choose the intended branch first. With permission to commit, the agent commits only its reviewed work there. Otherwise it leaves a reviewable diff.
 
 If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), the tracker they live on was configured by [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills). `code-review` reads the same configuration to find the originating spec at close-out.
 
@@ -36,9 +36,9 @@ A run is five beats, in order:
 2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time.
 3. Run tests and typechecks relevant to the changed behaviour.
 4. Complete required checks; use the full suite when the repository requires it or the affected scope warrants it.
-5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.
+5. Run [code-review](https://aihero.dev/skills-code-review), fix supported findings, recheck and commit if authorized.
 
-One run covers one ticket. The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are tracer-bullet vertical slices sized to fit a single fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each ticket is self-contained, which is what makes the previous ticket's context disposable.
+Use one run per ticket. Each [ticket](https://aihero.dev/skills-to-tickets) should describe enough behaviour to verify it independently.
 
 ## Pre-agreed seams
 
@@ -50,19 +50,19 @@ The agent reuses seams established in the spec, conversation or existing public 
 
 **It finished, but my ticket is still open and the acceptance criteria are still unchecked.**
 
-The skill commits the implementation and resolves substantiated in-scope review findings. It does not automatically close tracker issues or reconcile their checkboxes; include that in your request when it is part of the desired completion.
+Closing issues and checking off acceptance criteria on a tracker require a request covering those actions.
 
 **Can I point it at all my tickets at once, or run several in parallel?**
 
-Not with `/implement`: one invocation, one ticket. For a whole spec in one run, use [implement-spec](https://aihero.dev/skills-implement-spec), which fans the tickets out to [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent), each in its own worktree, across the ready frontier, and merges them onto one integration branch. Running several `/implement` sessions side by side in one checkout is worse than unsupported: one field report describes a `git commit --amend` in one session landing on another session's commit, a stash vanishing from `refs/stash`, and commits landing on the wrong branch, all in a single afternoon across three issues. The sessions share one working directory, one index, and one HEAD. Git worktrees are the community workaround, and note that `refs/stash` is shared across worktrees too, so worktrees alone do not fix the stash case.
+Use [implement-spec](https://aihero.dev/skills-implement-spec) for the whole graph. It works sequentially by default. Request delegation explicitly for independent tickets in separate worktrees.
 
 **Can it open a pull request instead of committing?**
 
-Not built in. It commits straight to the current branch, which several people find too eager: the code lands before they have had a chance to verify it works. There is no configuration flag and no PR mode. People override it in the invocation ("commit to a branch and open a PR") or by editing their local copy of the skill. When the agent does write the PR, [pr](https://aihero.dev/skills-pr) shapes its body.
+Request a PR explicitly. The [pr](https://aihero.dev/skills-pr) skill can help write the body.
 
 **`code-review` says it cannot see my changes.**
 
-The default `code-review` diff is committed work only. This version of `implement` requires the review to include the actual changes; use an explicit working-tree review scope or commit the implementation before reviewing against its base.
+Choose a review scope that includes the working tree and inspect new files separately. A comparison between commits misses both.
 
 Review in the authoring session is the default. A fresh session remains useful when you want independent context, and parallel reviewers require an explicit request.
 
@@ -72,14 +72,14 @@ Check repeated exploration, unrelated checks and the ticket scope before attribu
 
 **`/implement #2` in a fresh session worked on something completely unrelated.**
 
-`#2` is resolved against whatever numbered list the agent can see, which in a fresh session may be a todo file, a checklist, or another work list rather than the configured tracker. The resolution is confident rather than fail-closed, so the mistake is not obvious until it has started. Pass the full reference, the issue URL or `owner/repo#2`, and ask it to confirm the title back before it begins.
+Provide the issue URL or `owner/repo#2`. The agent checks the title and asks if the reference is ambiguous.
 
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
-- You can see an actual `/tdd` invocation in the trace, not just tests appearing in the diff.
+- Behaviour changes have a meaningful failing example and a passing check where feasible.
 - Relevant tests and required checks pass; repeat runs correspond to changes, failures or unresolved risks.
-- The run reaches a commit on your current branch without you prompting it to carry on.
+- The result is a reviewed diff or an authorized commit on the current branch.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
 
 ## Where it fits
