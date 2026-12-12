@@ -4,18 +4,19 @@ description: "Implement a specification and its dependency-ordered tickets on on
 disable-model-invocation: true
 ---
 
-Implement the supplied spec and its tickets on one **integration branch**, resolving each ticket the way the issue tracker closes work. The tickets form a **task graph**: the **frontier** contains incomplete tickets whose blockers are complete.
-
-Use the current agent for research, implementation, integration, review and fixes. Delegate only when the user explicitly requests multi-agent work for this task; invoking this skill alone does not request delegation.
+Build the supplied spec on one integration branch. Work in the current agent unless the user explicitly requests delegation.
 
 ## Process
 
-1. Read the spec, ticket dependencies and supplied tracker instructions, or `docs/agents/issue-tracker.md` when present. Reuse the decisions and authorization already given. If tracker configuration needed to read or resolve tickets is missing, tell the user to run `/setup-matt-pocock-skills`; continue independent authorized work from supplied requirements. Ask only about missing information that materially affects the result.
-2. Research the relevant code and documentation as needed. Reuse concise notes and source paths across tickets instead of repeating exploration.
-3. Create the integration branch. Open a draft PR only when the user requests one or the tracker closes work through PRs, after the branch has a meaningful commit; link the spec and tickets it will close. A local tracker can finish on the branch without pushing or opening a PR.
-4. Implement one frontier ticket at a time on that branch. Call the Skill tool with `tdd` for each ticket's behaviour. Run relevant tests and required checks, record completion on the integration branch, then recompute the frontier from integrated work rather than waiting for tracker issues to close. If no ticket is ready while work remains, report the actual blocker rather than marking the spec complete.
-5. Once every ticket is implemented, call the Skill tool with `code-review` on the integration branch in the current agent. Resolve substantiated in-scope findings and rerun affected checks after fixes. Complete repository-required checks, expanding verification only for uncovered risks or failures.
-6. Reconcile the result with every acceptance criterion. If a draft PR exists, update its description and validation evidence and mark it ready when required checks pass. Otherwise resolve each ticket as the tracker requires and report the integration branch. Report remaining blockers honestly.
+1. Read the spec, ticket dependencies and available tracker instructions (including `docs/agents/issue-tracker.md`). Use supplied requirements even if tracker setup is missing. Reuse settled decisions, permissions and research. Ask only for missing decisions or permissions that affect the task.
+2. Reuse the intended integration branch or create one when authorized. Record the starting base. A tracker convention describes how to deliver work. It grants no permission to publish or change shared state.
+3. Work through the **frontier**, tickets whose blockers are integrated. Apply `tdd` to each behaviour, run relevant and required checks, then record the integrated result. Recompute readiness from the work itself. If a ticket stalls, continue independent tickets and identify any remaining blockers.
+4. Apply `code-review` to the full integrated change against the spec, including any in-scope uncommitted files. Fix substantiated findings and rerun affected checks. For a partial delivery, identify unfinished criteria separately.
+5. Account for every acceptance criterion with evidence or a gap. Report the integration branch and distinguish verified implementation from pending delivery.
+
+## Delivery
+
+Use existing authorization for each action. For authorized PR delivery, open a draft after a meaningful commit, linking the spec and tickets. Update its evidence within scope. Mark ready only with permission and passing required checks on the current head. Honor requests to stay in draft. Resolve tickets only as authorized under the tracker workflow. Otherwise prepare the remaining handoff locally.
 
 ## Explicit multi-agent mode
 

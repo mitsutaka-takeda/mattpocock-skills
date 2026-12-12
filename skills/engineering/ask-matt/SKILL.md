@@ -89,4 +89,4 @@ Off the main flow entirely.
 
 ## Precondition
 
-**`/setup-matt-pocock-skills`**: configure the tracker and labels before flows that depend on them, such as `/triage`, `/to-spec` and `/to-tickets`. Standalone diagnosis, design, review with supplied requirements, and implementation from a supplied spec can proceed without tracker setup. Custom issue trackers also work.
+**`/setup-matt-pocock-skills`**: configure tracker access for triage and publication. Drafts from `/to-spec` and `/to-tickets` can proceed offline. Standalone diagnosis, design, review with supplied requirements, and implementation from a supplied spec can proceed without tracker setup. Custom issue trackers also work.

@@ -1,15 +1,13 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets."
+description: "Implement one agreed change from a ticket, spec or conversation."
 disable-model-invocation: true
 ---
 
-Implement the work described in the supplied spec, tickets, or agreed conversation. Reuse settled decisions and existing authorization; ask only about missing information that materially changes the result, continuing independent work meanwhile.
+Build the agreed change. For a ticket, resolve the tracker reference and state its title before editing. Clarify ambiguous targets or material design decisions while continuing independent work.
 
-Use /tdd where possible, at pre-agreed seams.
+Apply the `tdd` skill to behaviour changes at agreed public seams where possible. Run relevant tests, typechecks and required checks. Broaden verification when the affected scope or unresolved risks warrant it. Validate documentation and formatting directly.
 
-Run tests and typechecks relevant to the changed behaviour and complete repository-required checks. Use the full suite when required or when the affected scope warrants it. After checks pass, repeat or broaden them only for new changes, failures, or unresolved risks. Low-impact documentation or formatting edits need appropriate validation, not new tests that merely repeat the implementation.
+Apply `code-review` to the actual changes, including in-scope uncommitted and new files. Review in the current agent unless the user explicitly requests delegation. Fix substantiated findings in scope and recheck affected behaviour.
 
-Once done, use /code-review to review the work in the current agent unless the user explicitly requests delegation. Ensure the review includes the actual changes; the default committed diff excludes uncommitted work. Resolve substantiated in-scope findings before finishing.
-
-Commit your work to the current branch.
+Commit only the reviewed changes on the current branch when authorized. Preserve unrelated staged and unstaged work. Otherwise leave a reviewable diff. Report what satisfies the requirements, verification gaps and the commit or remaining diff.
